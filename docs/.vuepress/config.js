@@ -11,8 +11,8 @@ import { processSidebar } from './sidebar.js'
 // 4. 使用 defineUserConfig 包裹你的配置
 export default defineUserConfig({
   lang: 'zh-CN',
-  title: '我的文档网站',
-  description: '这是我的第一个 VuePress 网站',
+  title: '武神传说文档',
+  description: '这是一个文档网站',
   base: '/wsmud-docs/', // 确保这个是你 GitHub 仓库的名字
 
   // 5. 在这里明确指定 bundler
