@@ -139,11 +139,7 @@ export default defineUserConfig({
         },
         {
           text: '流程开发指南',
-          children: [
-            // --- 在这里直接调用自动化脚本 ---
-            // 它会自动扫描 'docs/guide/process' 文件夹并生成侧边栏
-            ...getSidebarItems('guide/process'),
-          ],
+          children: getSidebarItems('guide/process'),
         },
       ],
     },
