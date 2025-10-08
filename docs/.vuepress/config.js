@@ -130,7 +130,7 @@ export default defineUserConfig({
       // 当用户在 /guide/ 路径下时，显示此侧边栏
       '/guide/': [
         {
-          text: '通用指南',
+          text: '指南',
           children: [
             { text: '介绍', link: '/guide/' },
             // 你可以为其他不需要自动化的目录手动配置
@@ -139,11 +139,11 @@ export default defineUserConfig({
               collapsible: true,
               children: getSidebarItems('guide/trigger'), // 同样可以自动化！
             },
+            {
+              text: '流程开发指南',
+              children: getSidebarItems('guide/process'),
+            },
           ],
-        },
-        {
-          text: '流程开发指南',
-          children: getSidebarItems('guide/process'),
         },
       ],
     },
