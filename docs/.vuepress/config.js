@@ -18,6 +18,9 @@ import { defineUserConfig } from 'vuepress';
  * 智能扫描目录，自动生成嵌套侧边栏
  * @param {string} dirPath - 相对于 docs 目录的路径, e.g., 'guide/process'
  */
+// ----------------------------------------------------------------------
+// 智能侧边栏自动化脚本 (✅ 已修复 Bug 的版本)
+// ----------------------------------------------------------------------
 const getSidebarItems = (dirPath) => {
   const docsPath = resolve(__dirname, '../');
   const fullPath = resolve(docsPath, dirPath);
@@ -25,60 +28,61 @@ const getSidebarItems = (dirPath) => {
   try {
     const allFiles = readdirSync(fullPath)
       .filter(file => file.endsWith('.md'))
-      .sort((a, b) => a.localeCompare(b)); // 按字母/数字顺序排序
+      .sort((a, b) => a.localeCompare(b));
 
     const sidebarItems = [];
-    const processedChildren = new Set(); // 标记已作为子项处理过的文件
+    const processedFiles = new Set(); // 使用统一的集合来标记所有已处理的文件
 
-    // 第一次遍历：识别父文件及其子文件，构建嵌套结构
+    // 第一次遍历：构建嵌套分组
     allFiles.forEach(parentFile => {
-      // 跳过 README 和已处理的子文件
-      if (parentFile.toUpperCase() === 'README.MD' || processedChildren.has(parentFile)) {
-        return;
-      }
+      // 跳过已经被处理的文件
+      if (processedFiles.has(parentFile)) return;
 
-      const parentName = parentFile.slice(0, -3); // 'raid_4.md' -> 'raid_4'
-      
-      // 查找所有对应的子文件
+      const parentName = parentFile.slice(0, -3);
       const children = allFiles.filter(childFile => 
         childFile !== parentFile && childFile.startsWith(`${parentName}_`)
       );
 
-      // 如果找到了子文件，则创建一个可折叠的分组
       if (children.length > 0) {
-        children.forEach(child => processedChildren.add(child));
-        
+        // 这是一个父文件，创建一个可折叠的分组
         sidebarItems.push({
-          text: parentName, // 分组标题，例如 'raid_4'
+          text: parentName,
           collapsible: true,
           children: [
-            `/${dirPath}/${parentFile}`, // 父文件本身是第一项
+            `/${dirPath}/${parentFile}`,
             ...children.map(child => `/${dirPath}/${child}`)
           ],
         });
+        // 标记父文件和它的所有子文件，避免重复处理
+        processedFiles.add(parentFile);
+        children.forEach(child => processedFiles.add(child));
       }
     });
 
-    // 第二次遍历：添加所有未被处理的独立文件
+    // 第二次遍历：添加所有剩下的、未被处理的独立文件
     allFiles.forEach(file => {
-      // 排除 README、已处理的子文件和已作为父文件处理的文件
-      if (file.toUpperCase() !== 'README.MD' && !processedChildren.has(file)) {
-        const isParent = sidebarItems.some(item => `/${dirPath}/${file}` === item.children[0]);
-        if (!isParent) {
-          sidebarItems.push(`/${dirPath}/${file}`);
-        }
+      if (!processedFiles.has(file)) {
+        sidebarItems.push(`/${dirPath}/${file}`);
       }
     });
+    
+    // --- 经过简化的 README 置顶逻辑 ---
+    // 寻找 README 文件对应的链接 ('/dirPath/')
+    const readmeIndex = sidebarItems.findIndex(item => 
+      typeof item === 'string' && item.endsWith('/') && item.startsWith(`/${dirPath}`)
+    );
 
-    // 最后，确保 README.md (如果有) 永远在最前面
-    if (allFiles.some(file => file.toUpperCase() === 'README.MD')) {
-      sidebarItems.unshift(`/${dirPath}/`);
+    // 如果找到了，就把它移动到数组的最前面
+    if (readmeIndex > -1) {
+      const [readmeItem] = sidebarItems.splice(readmeIndex, 1);
+      sidebarItems.unshift(readmeItem);
     }
-
+    
     return sidebarItems;
+
   } catch (e) {
     console.error(`Error reading sidebar directory ${dirPath}:`, e);
-    return []; // 出错时返回空数组，防止构建失败
+    return [];
   }
 };
 
