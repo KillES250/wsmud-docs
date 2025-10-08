@@ -1,10 +1,14 @@
 # .github/workflows/deploy.yml
 name: Deploy GitHub Pages
 
+permissions:
+  contents: write
+
 on:
   push:
     branches:
       - main # 当代码推送到 main 分支时触发
+
 
 jobs:
   build-and-deploy:
