@@ -3,27 +3,25 @@
 // ----------------------------------------------------------------------
 // 导入所有需要的模块
 // ----------------------------------------------------------------------
-import { readdirSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { viteBundler } from '@vuepress/bundler-vite';
 import { defaultTheme } from '@vuepress/theme-default';
 import { defineUserConfig } from 'vuepress';
 
-// ----------------------------------------------------------------------
-// 智能侧边栏自动化脚本
-// 核心功能：根据文件名约定（如 raid_4.md 和 raid_4_1.md）自动生成嵌套侧边栏
-// 你以后基本不需要修改这个函数
-// ----------------------------------------------------------------------
-/**
- * 智能扫描目录，自动生成嵌套侧边栏
- * @param {string} dirPath - 相对于 docs 目录的路径, e.g., 'guide/process'
- */
-// ----------------------------------------------------------------------
-// 智能侧边栏自动化脚本 (✅ 已修复 Bug 的版本)
-// ----------------------------------------------------------------------
 const getSidebarItems = (dirPath) => {
   const docsPath = resolve(__dirname, '../');
   const fullPath = resolve(docsPath, dirPath);
+
+  // --- 辅助函数：读取 MD 文件的 H1 标题 ---
+  const getTitleFromFile = (filePath) => {
+    const fileContent = readFileSync(filePath, 'utf-8');
+    const match = fileContent.match(/^#\s+(.*)/); // 匹配以 '# ' 开头的行
+    if (match) {
+      return match[1]; // 返回捕获到的标题文本
+    }
+    return null; // 没有找到标题
+  };
 
   try {
     const allFiles = readdirSync(fullPath)
@@ -31,48 +29,44 @@ const getSidebarItems = (dirPath) => {
       .sort((a, b) => a.localeCompare(b));
 
     const sidebarItems = [];
-    const processedFiles = new Set(); // 使用统一的集合来标记所有已处理的文件
+    const processedFiles = new Set();
 
-    // 第一次遍历：构建嵌套分组
     allFiles.forEach(parentFile => {
-      // 跳过已经被处理的文件
       if (processedFiles.has(parentFile)) return;
 
       const parentName = parentFile.slice(0, -3);
+      const parentFullPath = resolve(fullPath, parentFile);
+      const parentTitle = getTitleFromFile(parentFullPath) || parentName; // 优先用标题，否则用文件名
+
       const children = allFiles.filter(childFile => 
         childFile !== parentFile && childFile.startsWith(`${parentName}_`)
       );
 
       if (children.length > 0) {
-        // 这是一个父文件，创建一个可折叠的分组
         sidebarItems.push({
-          text: parentName,
+          text: parentTitle, // ✨ 使用从文件读取的标题
           collapsible: true,
           children: [
             `/${dirPath}/${parentFile}`,
             ...children.map(child => `/${dirPath}/${child}`)
           ],
         });
-        // 标记父文件和它的所有子文件，避免重复处理
         processedFiles.add(parentFile);
         children.forEach(child => processedFiles.add(child));
       }
     });
 
-    // 第二次遍历：添加所有剩下的、未被处理的独立文件
     allFiles.forEach(file => {
       if (!processedFiles.has(file)) {
+        // 对于独立文件，我们也希望显示标题而不是文件名
+        // VuePress 默认会这样做，所以我们直接用路径即可
         sidebarItems.push(`/${dirPath}/${file}`);
       }
     });
     
-    // --- 经过简化的 README 置顶逻辑 ---
-    // 寻找 README 文件对应的链接 ('/dirPath/')
     const readmeIndex = sidebarItems.findIndex(item => 
       typeof item === 'string' && item.endsWith('/') && item.startsWith(`/${dirPath}`)
     );
-
-    // 如果找到了，就把它移动到数组的最前面
     if (readmeIndex > -1) {
       const [readmeItem] = sidebarItems.splice(readmeIndex, 1);
       sidebarItems.unshift(readmeItem);
@@ -81,10 +75,12 @@ const getSidebarItems = (dirPath) => {
     return sidebarItems;
 
   } catch (e) {
-    console.error(`Error reading sidebar directory ${dirPath}:`, e);
+    console.error(`Error reading sidebar directory: ${fullPath}.`, e);
     return [];
   }
 };
+
+// ... (config.js 的其余部分保持不变) ...
 
 
 // ----------------------------------------------------------------------
