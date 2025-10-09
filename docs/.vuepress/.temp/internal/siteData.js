@@ -1,4 +1,4 @@
-export const siteData = JSON.parse("{\"base\":\"/wsmud-docs/\",\"lang\":\"zh-CN\",\"title\":\"我的文档网站\",\"description\":\"这是我的第一个 VuePress 网站\",\"head\":[],\"locales\":{}}")
+export const siteData = JSON.parse("{\"base\":\"/wsmud-docs/\",\"lang\":\"zh-CN\",\"title\":\"武神传说\",\"description\":\"武神传说游戏指南\",\"head\":[],\"locales\":{}}")
 
 if (import.meta.webpackHot) {
   import.meta.webpackHot.accept()
