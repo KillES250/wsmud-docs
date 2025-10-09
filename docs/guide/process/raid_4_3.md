@@ -17,3 +17,7 @@
 ## 使用变量
 
 在随后的语句中均可以 `(变量名)` 形式使用之前定义的变量，例如：
+```js
+go west[(number)]
+```
+<center><small>复制上方代码</small></center>
