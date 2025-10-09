@@ -8,6 +8,9 @@
 <li>
 <p><RouteLink to="/guide/process/">流程开发指南</RouteLink></p>
 </li>
+<li>
+<p><RouteLink to="/guide/zdjk/">自定监控开发指南</RouteLink></p>
+</li>
 </ul>
 </div></template>
 

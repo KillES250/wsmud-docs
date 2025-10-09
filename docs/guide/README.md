@@ -7,3 +7,5 @@
 * [触发器使用指南](/wsmud-docs/guide/trigger/)
 
 * [流程开发指南](/wsmud-docs/guide/process/)
+
+* [自定监控开发指南](/wsmud-docs/guide/zdjk/)

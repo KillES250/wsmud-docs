@@ -22,6 +22,7 @@ export const routes = Object.fromEntries([
   ["/guide/process/raid_8.html", { loader: () => import(/* webpackChunkName: "guide_process_raid_8.html" */"/data/data/com.termux/files/home/wsmud-docs/docs/.vuepress/.temp/pages/guide/process/raid_8.html.js"), meta: {"title":"退出流程控制语句 [exit]"} }],
   ["/guide/process/raid_9.html", { loader: () => import(/* webpackChunkName: "guide_process_raid_9.html" */"/data/data/com.termux/files/home/wsmud-docs/docs/.vuepress/.temp/pages/guide/process/raid_9.html.js"), meta: {"title":"守护语句"} }],
   ["/guide/trigger/", { loader: () => import(/* webpackChunkName: "guide_trigger_index.html" */"/data/data/com.termux/files/home/wsmud-docs/docs/.vuepress/.temp/pages/guide/trigger/index.html.js"), meta: {"title":"触发器使用指南"} }],
+  ["/guide/zdjk/", { loader: () => import(/* webpackChunkName: "guide_zdjk_index.html" */"/data/data/com.termux/files/home/wsmud-docs/docs/.vuepress/.temp/pages/guide/zdjk/index.html.js"), meta: {"title":"自定监控教程"} }],
   ["/404.html", { loader: () => import(/* webpackChunkName: "404.html" */"/data/data/com.termux/files/home/wsmud-docs/docs/.vuepress/.temp/pages/404.html.js"), meta: {"title":""} }],
 ]);
 
