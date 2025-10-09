@@ -225,3 +225,15 @@ wsmud_raid 预置了以下变量，可以直接使用
 ($name) = (:findName (id))
 @print (name)
 ```
+
+### (:exist )判断房间内是否存在某 id
+
+`(:exist )` 判断房间内是否存在某 id，例如：
+```js
+($id) = {r无崖子}
+...
+[if] (:exist (id)) == true
+    ...
+```
+> 如果 `id` 传入的是 `null`，则会返回 `false`
+
