@@ -1,4 +1,4 @@
-import{_ as s,c as a,e as n,o as i}from"./app-DOcTPC7J.js";const t={};function l(r,e){return i(),a("div",null,[...e[0]||(e[0]=[n(`<h1 id="退出流程控制语句-exit" tabindex="-1"><a class="header-anchor" href="#退出流程控制语句-exit"><span>退出流程控制语句 [exit]</span></a></h1><div class="language-javascript line-numbers-mode" data-highlighter="prismjs" data-ext="js"><pre><code class="language-javascript"><span class="line">@print <span class="token number">1</span></span>
+import{_ as s,c as a,e as n,o as i}from"./app-MgjeTkfJ.js";const t={};function l(r,e){return i(),a("div",null,[...e[0]||(e[0]=[n(`<h1 id="退出流程控制语句-exit" tabindex="-1"><a class="header-anchor" href="#退出流程控制语句-exit"><span>退出流程控制语句 [exit]</span></a></h1><div class="language-javascript line-numbers-mode" data-highlighter="prismjs" data-ext="js"><pre><code class="language-javascript"><span class="line">@print <span class="token number">1</span></span>
 <span class="line"><span class="token punctuation">[</span>exit<span class="token punctuation">]</span></span>
 <span class="line">@print <span class="token number">2</span></span>
 <span class="line">@print <span class="token number">3</span></span>
