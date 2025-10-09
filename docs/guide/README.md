@@ -4,4 +4,6 @@
 
 分别对应流程和触发，大部分来自knva大佬写的文档，这里感谢各位脚本作者的付出
 
-[触发器使用指南](/wsmud-docs/guide/trigger/)
+* [触发器使用指南](/wsmud-docs/guide/trigger/)
+
+* [流程开发指南](/wsmud-docs/guide/process/)

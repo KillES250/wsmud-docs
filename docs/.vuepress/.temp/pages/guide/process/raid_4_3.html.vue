@@ -399,6 +399,16 @@
 <span class="line"><span class="token punctuation">(</span>$name<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token operator">:</span><span class="token function">findName</span> <span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">)</span></span>
 <span class="line">@<span class="token function">print</span> <span class="token punctuation">(</span>name<span class="token punctuation">)</span></span>
 <span class="line"></span></code></pre>
-<div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></div></template>
+<div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="exist-判断房间内是否存在某-id" tabindex="-1"><a class="header-anchor" href="#exist-判断房间内是否存在某-id"><span>(:exist )判断房间内是否存在某 id</span></a></h3>
+<p><code v-pre>(:exist )</code> 判断房间内是否存在某 id，例如：</p>
+<div class="language-javascript line-numbers-mode" data-highlighter="prismjs" data-ext="js"><pre v-pre><code class="language-javascript"><span class="line"><span class="token punctuation">(</span>$id<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">{</span>r无崖子<span class="token punctuation">}</span></span>
+<span class="line"><span class="token operator">...</span></span>
+<span class="line"><span class="token punctuation">[</span><span class="token keyword">if</span><span class="token punctuation">]</span> <span class="token punctuation">(</span><span class="token operator">:</span><span class="token function">exist</span> <span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token boolean">true</span></span>
+<span class="line">    <span class="token operator">...</span></span>
+<span class="line"></span></code></pre>
+<div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><blockquote>
+<p>如果 <code v-pre>id</code> 传入的是 <code v-pre>null</code>，则会返回 <code v-pre>false</code></p>
+</blockquote>
+</div></template>
 
 
