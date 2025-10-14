@@ -529,23 +529,25 @@
     }
 ```
 
-/**
- * @description 清除冷却时间的返回
- */
-namespace clearDistimeTypes {
-    /**
-     * 清除冷却时间的返回数据结构
-     * @interface clearDistime
-     * @summary:(data.type==='clearDistime')
-     * @example:{type:"clearDistime"}
-     * @description: 天地诀施放时得到的返回
-     * 1、该技能的dispfm会在当前返回之后，因此在清除冷却时不需要清除天地诀自身冷却，
-     * 2、所以该返回后立即清空 skillpool中的 skillsInCd 跟 skillsTimeOutList
-     */
+## 清除冷却时间的返回
+
+* 清除冷却时间的返回数据结构
+
+* @example:
+```json
+{
+    type:"clearDistime"
+}
+```
+> 天地诀施放时得到的返回
+> * 1、该技能的dispfm会在当前返回之后，因此在清除冷却时不需要清除天地诀自身冷却，
+> * 2、所以该返回后立即清空 skillpool中的 skillsInCd 跟 skillsTimeOutList
+
+```json
     interface clearDistime {
         type: string;
     }
-}
+```
 
 /**
  * @description 会话返回【dailog】大类
